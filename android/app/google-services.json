@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "924278286811",
+    "project_id": "code-computer",
+    "storage_bucket": "code-computer.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:924278286811:android:999a27d09ed216cbed5ffe",
+        "android_client_info": {
+          "package_name": "com.example.frontend_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBQMieivXIf3ZmcP2H0weQbqzbdGD0Z1eQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
