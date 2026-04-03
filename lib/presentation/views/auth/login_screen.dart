@@ -63,15 +63,22 @@ class _LoginScreenState extends State<LoginScreen> {
               // Login Button
               CustomButton(
                 label: "Login",
-                onPressed: () {
-                  firebaseService.login(
+                onPressed: () async {
+                  bool success = await firebaseService.login(
                     emailController.text,
                     passwordController.text,
                   );
-                  Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(builder: (context) => HomeScreen()),
-                  );
+                  
+                  if (success && mounted) {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (context) => HomeScreen()),
+                    );
+                  } else if (!success && mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Login failed. Please check your credentials.")),
+                    );
+                  }
                 },
               ),
 

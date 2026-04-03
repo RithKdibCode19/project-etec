@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend_project/data/services/firebase_service.dart';
+import 'package:frontend_project/presentation/views/home/home_screen.dart';
 import 'package:frontend_project/presentation/widgets/custom_button.dart';
 import 'package:frontend_project/presentation/widgets/custom_textfield.dart';
 
@@ -71,11 +72,27 @@ class _RegisterScreenState extends State<RegisterScreen> {
               // Login Button
               CustomButton(
                 label: "Register",
-                onPressed: () {
-                  if (passwordController.text == cfpasswordController.text) {
-                    firebaseService.register(
-                      emailController.text,
-                      passwordController.text,
+                onPressed: () async {
+                  if (passwordController.text != cfpasswordController.text) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Passwords do not match!")),
+                    );
+                    return;
+                  }
+                  
+                  bool success = await firebaseService.register(
+                    emailController.text,
+                    passwordController.text,
+                  );
+                  
+                  if (success && mounted) {
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (context) => HomeScreen()),
+                    );
+                  } else if (!success && mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Registration failed. Please try again.")),
                     );
                   }
                 },
